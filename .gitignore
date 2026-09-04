@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Large, fully-regenerable artifacts -- some individually exceed GitHub's
+# 100MB hard file-size limit (welfake.csv ~240MB, train.npz ~146MB).
+# data/raw/ (the original ISOT CSVs) stays committed since it's small enough
+# and is the one source that isn't re-downloadable from elsewhere.
+# See README "Reproducing the pipeline" for the regeneration commands.
+data/external/
+data/processed_v2/
+data/embeddings_cache/

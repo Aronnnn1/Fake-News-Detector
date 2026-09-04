@@ -1,0 +1,374 @@
+/* =========================================
+   VARIABLES
+========================================= */
+:root {
+    --charcoal: #121212;
+    --muted: #9aa0a6;
+    --pink: #FF1F8F;
+    --glass-bg: rgba(255,255,255,0.03);
+  }
+  
+  /* =========================================
+     BASE
+  ========================================= */
+  html, body {
+    height: 100%;
+  }
+  
+  body.bg-charcoal {
+    background: linear-gradient(180deg, #0f1113 0%, #121212 100%);
+    color: #e5e5e5;
+    position: relative;
+    overflow-x: hidden;
+  }
+  
+  /* =========================================
+     NAVBAR
+  ========================================= */
+  .navbar-brand {
+    font-family: Georgia, serif;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+  }
+  
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--pink), #ff6fb1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #0b0b0b;
+  }
+  
+  .accent {
+    color: var(--pink);
+    font-weight: 700;
+  }
+  
+  /* =========================================
+     GLASS CARD + GLOW
+  ========================================= */
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    backdrop-filter: blur(8px) saturate(120%);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    border-radius: 16px;
+    padding: 36px;
+    position: relative;
+    z-index: 5;
+  
+    box-shadow:
+      0 15px 45px rgba(0,0,0,0.55),
+      0 0 80px rgba(255,31,143,0.18),
+      0 0 120px rgba(255,31,143,0.10);
+  }
+  
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 60px;
+    background: radial-gradient(circle, rgba(255,31,143,0.35), rgba(255,31,143,0));
+    filter: blur(40px);
+    z-index: -1;
+    opacity: 0.9;
+  }
+  
+  /* =========================================
+     BUTTONS
+  ========================================= */
+  .btn-pink {
+    background: linear-gradient(90deg,var(--pink), #ff6fb1);
+    color: #fff;
+    border: none;
+    box-shadow: 0 6px 18px rgba(255,31,143,0.12);
+    transition: 0.2s ease;
+  }
+  
+  .btn-pink:hover {
+    transform: translateY(-1px);
+    color: #fff;
+  }
+  
+  /* =========================================
+     INPUTS
+  ========================================= */
+  .form-control.bg-transparent {
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  
+  .form-control.bg-transparent::placeholder {
+    color: #777;
+  }
+  
+  /* =========================================
+     RESULT BADGES
+  ========================================= */
+  .result-badge {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 40px;
+    font-size: 1.45rem;
+    letter-spacing: 0.6px;
+  }
+  
+  .result-badge.fake {
+    background: rgba(255,31,143,0.12);
+    color: var(--pink);
+    border: 1px solid rgba(255,31,143,0.18);
+  }
+  
+  .result-badge.real {
+    background: rgba(40,200,120,0.06);
+    color: #2ecc71;
+    border: 1px solid rgba(46,204,113,0.08);
+  }
+  
+  /* =========================================
+     LOADER
+  ========================================= */
+  #fnd-loader {
+    animation: fadeIn 0.25s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  
+  /* =========================================
+     WAVES (FINAL VERSION — CLEAN)
+  ========================================= */
+  
+  /* WAVE ANIMATION */
+  @keyframes waveFloat {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(18px); }
+    100% { transform: translateY(0); }
+  }
+
+  .text-muted {
+    color: rgba(255, 175, 215, 0.78) !important;
+  }
+
+  .arrow {
+    position: absolute;
+    left: 32px;      /* align with the vertical line */
+    width: 14px;     /* small but visible */
+    height: 14px;
+    transform: translateY(30px); /* places arrow between steps */
+    animation: arrow-bounce 1.5s infinite ease-in-out;
+    opacity: 0.85;
+    z-index: 3;      /* <-- ensures it's ABOVE the line */
+  }
+
+  .arrow {
+    left: 34px;   /* better alignment without circle */
+  }
+  
+
+  .timeline-marker svg {
+    display: none !important;
+  }
+   
+  
+  
+  
+  
+  /* Light BACK wave */
+  .wave-bg-1 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 200vh;
+    background: linear-gradient(180deg, #ff8ccd 0%, #e059a9 40%, #121212 100%);
+    opacity: 0.45;
+    z-index: 0;
+    pointer-events: none;
+    -webkit-mask-image: inherit;
+    -webkit-mask-size: cover;
+
+  
+    mask-image: url("data:image/svg+xml;utf8,\
+    <svg viewBox='0 0 1440 320' xmlns='http://www.w3.org/2000/svg'>\
+    <path fill='black' d='M0,288L80,272C160,256,320,224,480,208C640,192,800,192,960,197.3C1120,203,1280,213,1360,218.7L1440,224L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z'></path>\
+    </svg>");
+    mask-size: cover;
+    animation: waveFloat 10s ease-in-out infinite;
+  }
+  
+  /* Dark FRONT wave */
+  .wave-bg-1, .wave-bg-2 {
+    bottom: -15vh;
+  }
+  
+  .wave-bg-2 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(180deg, #ff5fb7 0%, #d44298 40%, #121212 100%);
+    z-index: 1;
+    pointer-events: none;
+    -webkit-mask-image: inherit;
+    -webkit-mask-size: cover;
+
+  
+    mask-image: url("data:image/svg+xml;utf8,\
+    <svg viewBox='0 0 1440 320' xmlns='http://www.w3.org/2000/svg'>\
+    <path fill='black' d='M0,256L80,250.7C160,245,320,235,480,240C640,245,800,267,960,256C1120,245,1280,203,1360,181.3L1440,160L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z'></path>\
+    </svg>");
+    mask-size: cover;
+    animation: waveFloat 8s ease-in-out infinite reverse;
+  }
+  
+  /* =========================================
+     HOW IT WORKS (Timeline)
+  ========================================= */
+  .timeline {
+    position: relative;
+    padding-left: 84px;
+    margin-top: 10px;
+  }
+  
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 36px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, rgba(255,31,143,0.18), rgba(255,31,143,0.06));
+    border-radius: 4px;
+  }
+  
+  .timeline-step {
+    position: relative;
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: all 500ms cubic-bezier(.2,.9,.3,1);
+  }
+  
+  .timeline-step.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .timeline-marker {
+    position: absolute;
+    left: 20px;
+    top: 4px;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,31,143,0.12);
+    border: 2px solid rgba(255,31,143,0.22);
+  }
+  
+  /* =========================================
+     STEP CARDS
+  ========================================= */
+  .step-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    transition: all .2s ease;
+  }
+  
+  .step-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,31,143,0.16);
+  }
+  
+  .step-title {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  
+  .step-sub {
+    color: var(--muted);
+    margin-top: 6px;
+    font-size: 15px;
+  }
+  
+  /* =========================================
+     CODE SNIPPETS
+  ========================================= */
+  pre.code-snippet {
+    background: rgba(0,0,0,0.45);
+    border-radius: 8px;
+    padding: 14px;
+    color: #e7e7e7;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    overflow-x: auto;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  
+  /* =========================================
+     GLOBAL ANIMATIONS
+  ========================================= */
+  @keyframes neon-flicker {
+    0%, 100% { opacity: 1; }
+    92% { opacity: 0.85; }
+    95% { opacity: 0.55; }
+    97% { opacity: 0.9; }
+  }
+  
+  .glow-hover:hover {
+    box-shadow: 0 0 14px var(--pink),
+                0 0 24px rgba(255,31,143,0.5),
+                0 0 42px rgba(255,31,143,0.3);
+    transition: 0.25s ease;
+  }
+  
+  .section-transition {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all .8s ease-out;
+  }
+  
+  .section-transition.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Scroll Progress Bar */
+  #scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--pink), #ff6fb1);
+    width: 0%;
+    z-index: 9999;
+  }
+  
+  /* =========================================
+     RESPONSIVE
+  ========================================= */
+  @media (max-width:768px) {
+    .glass-card { padding: 24px; }
+    .timeline { padding-left: 64px; }
+    .timeline::before { left: 28px; }
+    .timeline-marker { left: 12px; }
+    pre.code-snippet { font-size: 12px; }
+  }
+  

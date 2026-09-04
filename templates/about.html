@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <style>
+    /* Title */
+    .about-title {
+      font-size: 95px;
+      font-weight: 800;
+      line-height: 0.9;
+      font-family: Georgia, serif;
+      margin-bottom: 60px;
+      color: var(--pink);
+      animation: fadeInDown 1.2s ease-out forwards;
+      opacity: 0;
+    }
+
+    /* Team cards */
+    .member-card {
+      display: flex;
+      align-items: center;
+      margin-bottom: 40px;
+      padding: 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      transform: translateX(40px);
+      opacity: 0;
+      transition: all .45s ease;
+    }
+
+    .member-card.visible {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .member-card:hover {
+      box-shadow: 0 0 14px var(--pink),
+                  0 0 24px rgba(255,31,143,0.5),
+                  0 0 42px rgba(255,31,143,0.3);
+      transition: 0.25s ease;
+    }
+
+    /* Member images */
+    .member-card img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: grayscale(100%);
+      border: 3px solid var(--pink);
+      margin-right: 25px;
+      animation: neon-flicker 3s infinite ease-in-out;
+    }
+
+    /* Text */
+    .member-name {
+      font-size: 22px;
+      font-weight: 600;
+      font-family: Georgia, serif;
+    }
+
+    .member-usn {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Container */
+    .about-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 60px;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      0% { transform: translateY(-30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body class="bg-charcoal text-light">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}">
+        <div class="brand-logo">F</div>
+        <div class="ms-2">FakeNews<span class="accent">Detector</span></div>
+      </a>
+    </div>
+  </nav>
+
+  <!-- MAIN ABOUT CONTENT -->
+  <div class="container-fluid about-container">
+    <div class="row w-100">
+
+      <!-- LEFT TITLE -->
+      <div class="col-md-6 d-flex justify-content-center align-items-start flex-column">
+        <div class="about-title">Created<br>By</div>
+      </div>
+
+      <!-- RIGHT - TEAM MEMBERS -->
+      <div class="col-md-6">
+
+        <!-- MEMBER 1 -->
+        <div class="member-card" data-link="https://www.linkedin.com/in/aaryan-prakash/">
+          <img src="{{ url_for('static', filename='images/aaryan.jpeg') }}" alt="">
+          <div>
+            <div class="member-name">Aaryan Prakash</div>
+            <div class="member-usn">1BM23CS006</div>
+          </div>
+        </div>
+
+        <!-- MEMBER 2 -->
+        <div class="member-card" data-link="https://www.linkedin.com/in/aaron-b-ajay/">
+          <img src="{{ url_for('static', filename='images/aaron.jpeg') }}" alt="">
+          <div>
+            <div class="member-name">Aaron B Ajay</div>
+            <div class="member-usn">1BM23CS003</div>
+          </div>
+        </div>
+
+        <!-- MEMBER 3 -->
+        <div class="member-card" data-link="https://www.linkedin.com/in/amalroy05/">
+          <img src="{{ url_for('static', filename='images/amal.jpeg') }}" alt="">
+          <div>
+            <div class="member-name">Amal Roy</div>
+            <div class="member-usn">1BM23CS025</div>
+          </div>
+        </div>
+
+        <!-- MEMBER 4 -->
+        <div class="member-card" data-link="https://www.linkedin.com/in/j-s-amogh-krishna-30aa68337/">
+          <img src="{{ url_for('static', filename='images/amogh.jpeg') }}" alt="">
+          <div>
+            <div class="member-name">Amogh Krishna J S</div>
+            <div class="member-usn">1BM23CS029</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+  <script>
+    // Scroll Reveal for About Page Members
+    const members = document.querySelectorAll('.member-card');
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    members.forEach(m => revealObserver.observe(m));
+
+    // Click to open LinkedIn
+    members.forEach(card => {
+      card.addEventListener('click', () => {
+        const link = card.getAttribute('data-link');
+        window.open(link, '_blank');
+      });
+    });
+  </script>
+
+</body>
+</html>
